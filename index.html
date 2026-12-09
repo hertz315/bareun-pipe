@@ -1,13 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google Ads tag -->
+  <!-- Google Analytics and Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5M8CPZSJ"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11031677332"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'AW-11031677332');
+
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a[href^="tel:"]')) {
+        gtag('event', 'phone_click', { send_to: 'G-1SVCJWBTZW' });
+      }
+    }, { capture: true });
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
